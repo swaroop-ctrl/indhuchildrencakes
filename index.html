@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indhu Cakes 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a0a2e}
+#app{width:100%;height:100vh;position:relative;overflow:hidden;font-family:'DM Sans',sans-serif;display:flex}
+
+/* DESKTOP SPLIT LAYOUT */
+.app-left{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d0520 0%,#1a0535 100%);position:relative;overflow:hidden;padding:40px}
+.app-right{width:420px;flex-shrink:0;position:relative;background:#1a0a2e;border-left:1px solid rgba(255,150,220,0.15);overflow:hidden}
+
+/* Left side decorative */
+.left-bg-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,100,200,0.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:bgPulse 4s infinite alternate}
+@keyframes bgPulse{0%{transform:translate(-50%,-50%) scale(0.9)}100%{transform:translate(-50%,-50%) scale(1.1)}}
+.left-content{position:relative;z-index:2;text-align:center}
+.left-logo{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#ff6eb4,#c850c0,#4158d0);display:flex;align-items:center;justify-content:center;font-size:64px;margin:0 auto 28px;box-shadow:0 0 80px rgba(255,100,200,0.4);animation:logoFloat 3s ease-in-out infinite alternate}
+@keyframes logoFloat{0%{transform:translateY(0)}100%{transform:translateY(-16px)}}
+.left-brand{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;background:linear-gradient(135deg,#ff9de2,#fff,#ffd6fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.left-tagline{color:rgba(255,200,240,0.7);font-size:16px;margin-top:12px;letter-spacing:3px;text-transform:uppercase;font-weight:300}
+.left-features{display:flex;flex-direction:column;gap:14px;margin-top:40px;text-align:left}
+.feat-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,150,220,0.15);border-radius:14px;padding:14px 18px}
+.feat-icon{font-size:24px;flex-shrink:0}
+.feat-text{color:rgba(255,220,245,0.85);font-size:14px;line-height:1.4}
+.feat-text strong{color:#fff;font-weight:600;display:block;margin-bottom:2px}
+.left-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.l-star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,2s) var(--del,0s) infinite alternate}
+
+/* PAGES */
+.page{position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column;overflow:hidden}
+.page.active{display:flex}
+@keyframes twinkle{0%{opacity:0.1}100%{opacity:0.9}}
+
+/* SPLASH */
+#splash{background:linear-gradient(135deg,#1a0a2e 0%,#2d0a4e 40%,#1a0a2e 100%);justify-content:center;align-items:center;cursor:pointer}
+.stars{position:absolute;inset:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,2s) var(--del,0s) infinite alternate}
+.floating-cakes{position:absolute;inset:0;pointer-events:none}
+.fc{position:absolute;font-size:26px;animation:floatUp var(--fd,4s) var(--fdel,0s) infinite linear;opacity:0}
+@keyframes floatUp{0%{transform:translateY(110%) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20%) rotate(360deg);opacity:0}}
+.splash-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,100,200,0.3) 0%,transparent 70%);animation:pulse 2s infinite alternate}
+@keyframes pulse{0%{transform:scale(0.9)}100%{transform:scale(1.1)}}
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;border-radius:50%;animation:particleFloat var(--pd,3s) var(--pdel,0s) infinite}
+@keyframes particleFloat{0%{transform:translate(0,0) scale(1);opacity:0.6}50%{transform:translate(var(--px,20px),var(--py,-30px)) scale(1.5);opacity:1}100%{transform:translate(0,0) scale(1);opacity:0.6}}
+.splash-logo{position:relative;z-index:10;text-align:center}
+.logo-ring{width:110px;height:110px;border-radius:50%;border:3px solid rgba(255,150,220,0.6);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative;animation:spinRing 8s linear infinite}
+@keyframes spinRing{0%{border-color:rgba(255,100,200,0.6)}33%{border-color:rgba(100,200,255,0.6)}66%{border-color:rgba(255,200,100,0.6)}100%{border-color:rgba(255,100,200,0.6)}}
+.logo-inner{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#ff6eb4,#c850c0,#4158d0);display:flex;align-items:center;justify-content:center;font-size:38px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 40px rgba(255,100,200,0.6)}
+.brand-name{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;background:linear-gradient(135deg,#ff9de2,#fff,#ffd6fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;letter-spacing:-1px}
+.brand-sub{color:rgba(255,200,240,0.8);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-top:6px;font-weight:300}
+.tap-hint{margin-top:36px;color:rgba(255,200,240,0.7);font-size:14px;animation:fadePulse 1.5s infinite alternate}
+@keyframes fadePulse{0%{opacity:0.4}100%{opacity:1}}
+.tap-hint span{display:inline-block;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* MENU */
+#menu{background:linear-gradient(180deg,#0f0520 0%,#1a0535 100%)}
+.menu-header{padding:18px 18px 0}
+.menu-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;background:linear-gradient(135deg,#ff9de2,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.menu-sub{color:rgba(255,200,240,0.6);font-size:12px;margin-top:3px}
+.menu-scroll{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.menu-scroll::-webkit-scrollbar{display:none}
+.cake-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,150,220,0.2);border-radius:18px;overflow:hidden;cursor:pointer;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);position:relative;animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both}
+.cake-card:nth-child(1){animation-delay:0.1s}
+.cake-card:nth-child(2){animation-delay:0.2s}
+.cake-card:nth-child(3){animation-delay:0.3s}
+@keyframes popIn{0%{opacity:0;transform:scale(0.8) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.cake-card.selected{border-color:rgba(255,150,220,0.8);box-shadow:0 0 28px rgba(255,100,200,0.3);transform:scale(1.02)}
+.cake-card-inner{display:flex;align-items:center}
+.cake-emoji-box{width:100px;height:100px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden}
+.cake-emoji-bg{position:absolute;inset:0;opacity:0.35}
+.cake-emoji{font-size:46px;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+.cake-info{flex:1;padding:14px 14px 14px 4px}
+.cake-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:3px}
+.cake-desc{font-size:11px;color:rgba(255,200,240,0.65);line-height:1.5;margin-bottom:8px}
+.cake-footer{display:flex;align-items:center;justify-content:space-between}
+.cake-price{font-size:19px;font-weight:600;color:#ff9de2}
+.cake-badge{background:linear-gradient(135deg,#ff6eb4,#c850c0);color:#fff;font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500}
+.select-btn{margin:0 16px 14px;background:linear-gradient(135deg,#ff6eb4,#c850c0,#4158d0);color:#fff;border:none;padding:13px;border-radius:13px;font-size:14px;font-weight:600;width:calc(100% - 32px);cursor:pointer;transition:all 0.3s;opacity:0.4;pointer-events:none;font-family:'DM Sans',sans-serif}
+.select-btn.enabled{opacity:1;pointer-events:all;box-shadow:0 8px 28px rgba(255,100,200,0.4)}
+.select-btn.enabled:active{transform:scale(0.97)}
+
+/* ORDER */
+#order{background:linear-gradient(180deg,#0f0520 0%,#1a0535 100%)}
+.page-header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,150,220,0.1)}
+.back-btn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,150,220,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:#ff9de2;transition:all 0.2s;flex-shrink:0}
+.back-btn:active{transform:scale(0.9)}
+.page-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;background:linear-gradient(135deg,#ff9de2,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.order-form{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.order-form::-webkit-scrollbar{display:none}
+.selected-cake-pill{background:rgba(255,110,180,0.15);border:1px solid rgba(255,110,180,0.3);border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.selected-cake-pill .ce{font-size:26px}
+.selected-cake-pill .cn{font-weight:600;color:#fff;font-size:14px}
+.selected-cake-pill .cp{color:#ff9de2;font-size:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;color:rgba(255,200,240,0.6);letter-spacing:1px;text-transform:uppercase;font-weight:500}
+.form-input{background:rgba(255,255,255,0.07);border:1px solid rgba(255,150,220,0.2);border-radius:11px;padding:12px 14px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;transition:all 0.3s;outline:none}
+.form-input::placeholder{color:rgba(255,200,240,0.3)}
+.form-input:focus{border-color:rgba(255,150,220,0.6);background:rgba(255,255,255,0.1);box-shadow:0 0 20px rgba(255,100,200,0.15)}
+textarea.form-input{resize:none;height:72px;line-height:1.5}
+.qty-row{display:flex;align-items:center;gap:12px}
+.qty-btn{width:42px;height:42px;border-radius:11px;background:rgba(255,110,180,0.2);border:1px solid rgba(255,110,180,0.3);color:#ff9de2;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-weight:300;user-select:none}
+.qty-btn:active{transform:scale(0.85);background:rgba(255,110,180,0.4)}
+.qty-display{font-size:22px;font-weight:700;color:#fff;min-width:30px;text-align:center}
+.total-row{background:rgba(255,110,180,0.1);border:1px solid rgba(255,110,180,0.25);border-radius:13px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.total-label{color:rgba(255,200,240,0.7);font-size:13px}
+.total-amount{font-size:20px;font-weight:700;color:#ff9de2}
+.proceed-btn{background:linear-gradient(135deg,#ff6eb4,#c850c0,#4158d0);color:#fff;border:none;padding:14px;border-radius:13px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 28px rgba(255,100,200,0.35);font-family:'DM Sans',sans-serif;margin-bottom:16px}
+.proceed-btn:active{transform:scale(0.97)}
+
+/* PAYMENT */
+#payment{background:linear-gradient(180deg,#0f0520 0%,#1a0535 100%)}
+.payment-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;align-items:center;text-align:center}
+.payment-body::-webkit-scrollbar{display:none}
+.pay-cake-show{font-size:54px;animation:bounceBig 1s ease infinite alternate;margin-top:6px}
+@keyframes bounceBig{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-10px) scale(1.05)}}
+.order-summary-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,150,220,0.2);border-radius:18px;padding:16px;width:100%}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,150,220,0.1)}
+.summary-row:last-child{border-bottom:none}
+.summary-key{color:rgba(255,200,240,0.6);font-size:12px}
+.summary-val{color:#fff;font-size:13px;font-weight:500;text-align:right;max-width:200px;word-break:break-word}
+.phonepe-section{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phonepe-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#5f259f,#9c1890);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(95,37,159,0.5);font-size:30px;animation:glow 2s infinite alternate}
+@keyframes glow{0%{box-shadow:0 8px 28px rgba(95,37,159,0.4)}100%{box-shadow:0 8px 44px rgba(156,24,144,0.7)}}
+.phonepe-title{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-weight:700}
+.phonepe-sub{color:rgba(255,200,240,0.6);font-size:12px}
+.upi-chip{background:rgba(95,37,159,0.25);border:1px solid rgba(156,24,144,0.4);border-radius:30px;padding:7px 16px;color:#d580ff;font-size:12px;font-weight:600;letter-spacing:0.5px}
+.pay-now-btn{width:100%;background:linear-gradient(135deg,#5f259f,#9c1890,#e91e8c);color:#fff;border:none;padding:16px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 36px rgba(95,37,159,0.5);transition:all 0.3s;font-family:'DM Sans',sans-serif;position:relative;overflow:hidden}
+.pay-now-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);pointer-events:none}
+.pay-now-btn:active{transform:scale(0.97)}
+.secure-badge{display:flex;align-items:center;gap:6px;color:rgba(255,200,240,0.5);font-size:11px}
+
+/* SUCCESS */
+#success{background:linear-gradient(135deg,#0f0520,#1a0535);justify-content:center;align-items:center;text-align:center;padding:28px}
+.success-ring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#4ade80,#22c55e);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 18px;box-shadow:0 0 60px rgba(74,222,128,0.4);animation:successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes successPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.success-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#fff;margin-bottom:8px}
+.success-msg{color:rgba(255,200,240,0.7);font-size:13px;line-height:1.6;margin-bottom:8px}
+.confetti-emojis{font-size:26px;letter-spacing:8px;margin:10px 0;animation:confettiBounce 0.5s ease 0.3s both}
+@keyframes confettiBounce{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
+.order-id-pill{background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);border-radius:30px;padding:7px 16px;color:#4ade80;font-size:11px;display:inline-block;margin:10px 0;font-weight:500}
+.new-order-btn{width:100%;background:linear-gradient(135deg,#ff6eb4,#c850c0);color:#fff;border:none;padding:14px;border-radius:13px;font-size:14px;font-weight:600;cursor:pointer;margin-top:18px;font-family:'DM Sans',sans-serif;transition:all 0.3s}
+.new-order-btn:active{transform:scale(0.97)}
+
+/* TOAST */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(95,37,159,0.95);backdrop-filter:blur(20px);border:1px solid rgba(156,24,144,0.5);border-radius:13px;padding:11px 18px;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:1000;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.scroll-hint{text-align:center;color:rgba(255,200,240,0.4);font-size:11px;padding:4px 0;letter-spacing:1px}
+@keyframes pageSlide{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:translateX(0)}}
+
+/* Mobile fallback */
+@media(max-width:768px){
+  .app-left{display:none}
+  .app-right{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- LEFT PANEL -->
+<div class="app-left">
+  <div class="left-stars" id="leftStars"></div>
+  <div class="left-bg-glow"></div>
+  <div class="left-content">
+    <div class="left-logo">🎂</div>
+    <div class="left-brand">Indhu Cakes</div>
+    <div class="left-tagline">✦ Crafted with love ✦</div>
+    <div class="left-features">
+      <div class="feat-item">
+        <div class="feat-icon">🎂</div>
+        <div class="feat-text"><strong>Premium Cakes</strong>Chocolate, Strawberry & Vanilla — made fresh daily</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">🚀</div>
+        <div class="feat-text"><strong>Fast Delivery</strong>Your cake delivered within 2–4 hours</div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-icon">💜</div>
+        <div class="feat-text"><strong>Pay via PhonePe</strong>Instant UPI payment — safe & secure</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL: APP -->
+<div class="app-right">
+
+  <div class="toast" id="toast"><span style="font-size:18px">💜</span><span id="toast-msg">Loading...</span></div>
+
+  <!-- SPLASH -->
+  <div class="page active" id="splash" onclick="goToMenu()">
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    <div class="floating-cakes" id="floatingCakes"></div>
+    <div class="splash-glow"></div>
+    <div class="splash-logo">
+      <div class="logo-ring"><div class="logo-inner">🎂</div></div>
+      <div class="brand-name">Indhu Cakes</div>
+      <div class="brand-sub">✦ Crafted with love ✦</div>
+      <div class="tap-hint"><span>✨</span> Tap anywhere to begin <span>✨</span></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="page" id="menu">
+    <div class="menu-header">
+      <div class="menu-title">Our Cakes 🎂</div>
+      <div class="menu-sub">Pick your perfect celebration cake</div>
+    </div>
+    <div class="menu-scroll" id="cakeList"></div>
+    <button class="select-btn" id="selectBtn" onclick="goToOrder()">Continue with Selected Cake →</button>
+  </div>
+
+  <!-- ORDER -->
+  <div class="page" id="order">
+    <div class="page-header">
+      <div class="back-btn" onclick="showPage('menu')">←</div>
+      <div class="page-title">Your Order</div>
+    </div>
+    <div class="order-form">
+      <div class="selected-cake-pill">
+        <span class="ce" id="pillEmoji">🎂</span>
+        <div><div class="cn" id="pillName">Cake</div><div class="cp" id="pillPrice">₹0</div></div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Your Name</div>
+        <input class="form-input" id="custName" placeholder="Enter your full name" type="text">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Phone Number</div>
+        <input class="form-input" id="custPhone" placeholder="+91 XXXXX XXXXX" type="tel">
+      </div>
+      <div class="form-group">
+        <div class="form-label">Delivery Address</div>
+        <textarea class="form-input" id="custAddr" placeholder="House no, Street, City, Pincode"></textarea>
+      </div>
+      <div class="form-group">
+        <div class="form-label">Quantity</div>
+        <div class="qty-row">
+          <div class="qty-btn" onclick="changeQty(-1)">−</div>
+          <div class="qty-display" id="qtyDisplay">1</div>
+          <div class="qty-btn" onclick="changeQty(1)">+</div>
+          <div style="color:rgba(255,200,240,0.5);font-size:13px;margin-left:4px">kg each</div>
+        </div>
+      </div>
+      <div class="total-row">
+        <div class="total-label">Total Amount</div>
+        <div class="total-amount" id="totalAmt">₹0</div>
+      </div>
+      <button class="proceed-btn" onclick="goToPayment()">Proceed to Payment 💳</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="page" id="payment">
+    <div class="page-header">
+      <div class="back-btn" onclick="showPage('order')">←</div>
+      <div class="page-title">Payment</div>
+    </div>
+    <div class="payment-body">
+      <div class="pay-cake-show" id="payCakeEmoji">🎂</div>
+      <div class="order-summary-card" id="summaryCard"></div>
+      <div class="phonepe-section">
+        <div class="phonepe-logo">💜</div>
+        <div class="phonepe-title">Pay via PhonePe</div>
+        <div class="phonepe-sub">Fast, secure UPI payment</div>
+        <div class="upi-chip">9391023165@ybl</div>
+      </div>
+      <button class="pay-now-btn" onclick="payNow()">💜 Pay ₹<span id="payAmt">0</span> on PhonePe</button>
+      <div class="secure-badge">🔒 100% Secure · UPI Powered · Instant Confirmation</div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="page" id="success">
+    <div class="success-ring">✓</div>
+    <div class="success-title">Order Placed! 🎉</div>
+    <div class="confetti-emojis">🎊 🎂 🎈 🎁</div>
+    <div class="success-msg">Your PhonePe payment notification has been sent!<br>We'll start baking your cake with love 💕</div>
+    <div class="order-id-pill" id="orderId">Order #IND0000</div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:13px;padding:13px;width:100%;margin-top:8px">
+      <div style="color:rgba(255,200,240,0.6);font-size:12px;margin-bottom:4px">Expected Delivery</div>
+      <div style="color:#fff;font-size:14px;font-weight:600">Within 2-4 Hours 🚀</div>
+    </div>
+    <button class="new-order-btn" onclick="resetAll()">🎂 Order Another Cake</button>
+  </div>
+
+</div><!-- end app-right -->
+</div><!-- end app -->
+
+<script>
+const UPI_ID='9391023165@ybl';
+const UPI_NAME='Indhu+Cakes';
+const cakes=[
+  {id:1,name:'Chocolate Dream',emoji:'🍫',desc:'Rich dark chocolate with ganache layers & chocolate shavings',price:699,badge:'Best Seller',bg:'linear-gradient(135deg,#3d1a00,#7c3c00)'},
+  {id:2,name:'Strawberry Bliss',emoji:'🍓',desc:'Fresh strawberry cream with real fruit filling & pink frosting',price:799,badge:'New',bg:'linear-gradient(135deg,#4a0020,#9c1846)'},
+  {id:3,name:'Vanilla Royale',emoji:'👑',desc:'Classic vanilla sponge with buttercream roses & golden accents',price:599,badge:'Classic',bg:'linear-gradient(135deg,#1a0a2e,#3d1a7c)'},
+];
+let selectedCake=null,qty=1;
+
+// Stars in right panel
+const starsEl=document.getElementById('stars');
+for(let i=0;i<50;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.5+1;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${Math.random()*3+1}s;--del:${Math.random()*3}s`;starsEl.appendChild(s);}
+// Stars in left panel
+const lStars=document.getElementById('leftStars');
+for(let i=0;i<40;i++){const s=document.createElement('div');s.className='l-star';const sz=Math.random()*2+1;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${Math.random()*3+1}s;--del:${Math.random()*3}s`;lStars.appendChild(s);}
+// Particles
+const particlesEl=document.getElementById('particles');
+const colors=['#ff6eb4','#c850c0','#4158d0','#ff9de2','#a78bfa'];
+for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';const size=Math.random()*7+3;p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};opacity:0.35;--pd:${Math.random()*4+2}s;--pdel:${Math.random()*3}s;--px:${(Math.random()-0.5)*60}px;--py:${(Math.random()-0.5)*60}px`;particlesEl.appendChild(p);}
+// Floating cakes
+const fcEl=document.getElementById('floatingCakes');
+['🎂','🧁','🍰','🎂','🍩','🧁'].forEach((e,i)=>{const fc=document.createElement('div');fc.className='fc';fc.textContent=e;fc.style.cssText=`left:${Math.random()*90}%;bottom:0;--fd:${Math.random()*4+3}s;--fdel:${i*0.7}s`;fcEl.appendChild(fc);});
+
+function buildMenu(){
+  const list=document.getElementById('cakeList');
+  list.innerHTML='';
+  cakes.forEach(c=>{
+    const card=document.createElement('div');
+    card.className='cake-card';card.id='cake-'+c.id;
+    card.innerHTML=`<div class="cake-card-inner"><div class="cake-emoji-box"><div class="cake-emoji-bg" style="background:${c.bg}"></div><div class="cake-emoji">${c.emoji}</div></div><div class="cake-info"><div class="cake-name">${c.name}</div><div class="cake-desc">${c.desc}</div><div class="cake-footer"><div class="cake-price">₹${c.price}/kg</div><div class="cake-badge">${c.badge}</div></div></div></div>`;
+    card.onclick=()=>selectCake(c);
+    list.appendChild(card);
+  });
+  list.innerHTML+='<div class="scroll-hint">↑ Swipe to explore</div>';
+}
+
+function selectCake(c){
+  selectedCake=c;
+  document.querySelectorAll('.cake-card').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('cake-'+c.id).classList.add('selected');
+  document.getElementById('selectBtn').classList.add('enabled');
+}
+
+function goToMenu(){showPage('menu');buildMenu();}
+
+function goToOrder(){
+  if(!selectedCake)return;
+  qty=1;
+  document.getElementById('pillEmoji').textContent=selectedCake.emoji;
+  document.getElementById('pillName').textContent=selectedCake.name;
+  document.getElementById('pillPrice').textContent='₹'+selectedCake.price+'/kg';
+  updateTotal();showPage('order');
+}
+
+function changeQty(d){qty=Math.max(1,Math.min(10,qty+d));document.getElementById('qtyDisplay').textContent=qty;updateTotal();}
+function updateTotal(){if(!selectedCake)return;document.getElementById('totalAmt').textContent='₹'+(selectedCake.price*qty).toLocaleString('en-IN');}
+
+function goToPayment(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const addr=document.getElementById('custAddr').value.trim();
+  if(!name){showToast('Please enter your name');return;}
+  if(!phone||phone.length<10){showToast('Please enter a valid phone');return;}
+  if(!addr){showToast('Please enter delivery address');return;}
+  const total=selectedCake.price*qty;
+  document.getElementById('payCakeEmoji').textContent=selectedCake.emoji;
+  document.getElementById('payAmt').textContent=total.toLocaleString('en-IN');
+  document.getElementById('summaryCard').innerHTML=`
+    <div class="summary-row"><span class="summary-key">Cake</span><span class="summary-val">${selectedCake.name}</span></div>
+    <div class="summary-row"><span class="summary-key">Quantity</span><span class="summary-val">${qty} kg</span></div>
+    <div class="summary-row"><span class="summary-key">Customer</span><span class="summary-val">${name}</span></div>
+    <div class="summary-row"><span class="summary-key">Phone</span><span class="summary-val">${phone}</span></div>
+    <div class="summary-row"><span class="summary-key">Address</span><span class="summary-val">${addr}</span></div>
+    <div class="summary-row"><span class="summary-key" style="color:#ff9de2;font-weight:600">Total</span><span class="summary-val" style="color:#ff9de2;font-weight:700;font-size:17px">₹${total.toLocaleString('en-IN')}</span></div>`;
+  showPage('payment');
+}
+
+function payNow(){
+  const total=selectedCake.price*qty;
+  const note=encodeURIComponent('Indhu Cakes - '+selectedCake.name+' x'+qty+'kg');
+  const upiUrl=`upi://pay?pa=${UPI_ID}&pn=${UPI_NAME}&am=${total}&cu=INR&tn=${note}`;
+  showToast('💜 Sending PhonePe notification...');
+  setTimeout(()=>{window.location.href=upiUrl;setTimeout(()=>{showToast('✅ Payment initiated!');setTimeout(goToSuccess,1500);},1200);},700);
+}
+
+function goToSuccess(){
+  document.getElementById('orderId').textContent='Order #IND'+String(Math.floor(Math.random()*9000)+1000);
+  showPage('success');
+}
+
+function resetAll(){
+  selectedCake=null;qty=1;
+  ['custName','custPhone','custAddr'].forEach(id=>document.getElementById(id).value='');
+  buildMenu();showPage('menu');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(id);el.classList.add('active');
+  el.style.animation='none';
+  requestAnimationFrame(()=>{el.style.animation='pageSlide 0.35s cubic-bezier(0.25,0.46,0.45,0.94) both';});
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
